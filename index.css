@@ -1,0 +1,70 @@
+/* Ev's Empanadas – extra styles (Tailwind + PR theme loaded in index.html) */
+
+@keyframes sizzle {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 2px #ED1C24, 0 0 6px rgba(237, 28, 36, 0.4);
+    transform: scaleX(1);
+  }
+  25% {
+    opacity: 0.9;
+    box-shadow: 0 0 6px #ED1C24, 0 0 14px rgba(237, 28, 36, 0.6);
+    transform: scaleX(1.08);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 3px #ED1C24, 0 0 8px rgba(237, 28, 36, 0.5);
+    transform: scaleX(0.96);
+  }
+  75% {
+    opacity: 0.92;
+    box-shadow: 0 0 5px #ED1C24, 0 0 12px rgba(237, 28, 36, 0.55);
+    transform: scaleX(1.04);
+  }
+}
+
+.animate-sizzle {
+  animation: sizzle 1.4s ease-in-out infinite;
+}
+
+/* Steam rising from menu images */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) scale(0.8);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.65;
+    transform: translateY(-60%) translateX(5%) scale(1.1);
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120%) translateX(-3%) scale(1.2);
+  }
+}
+
+.steam-wisp {
+  position: absolute;
+  bottom: 56%;
+  left: 50%;
+  width: 70%;
+  height: 55px;
+  margin-left: -35%;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.3) 40%, transparent);
+  border-radius: 50%;
+  filter: blur(5px);
+  animation: steam-rise 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.steam-wisp:nth-child(1) { animation-delay: 0s; width: 58%; height: 50px; margin-left: -29%; }
+.steam-wisp:nth-child(2) { animation-delay: 1.2s; width: 62%; height: 55px; margin-left: -31%; left: 45%; }
+.steam-wisp:nth-child(3) { animation-delay: 2.4s; width: 52%; height: 45px; margin-left: -26%; left: 55%; }
+.steam-wisp:nth-child(4) { animation-delay: 0.8s; width: 48%; height: 52px; margin-left: -24%; left: 35%; }
+.steam-wisp:nth-child(5) { animation-delay: 2s; width: 55%; height: 48px; margin-left: -27.5%; left: 62%; }

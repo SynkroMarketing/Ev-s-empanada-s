@@ -1,0 +1,7 @@
+{
+  "name": "Ev's Empanadas",
+  "description": "Authentic Puerto Rican food truck specializing in beef and chicken empanadas, offering high-quality catering services with the taste of home.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
