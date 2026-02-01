@@ -22,7 +22,7 @@ export const MENU_ITEMS: MenuItem[] = [
 
 export const BRAND = {
   name: "Ev's Empanadas",
-  slogan: "Just like how Abula use to make it",
+  slogan: "Just like how Abuela use to make it",
   colors: {
     red: '#ED1C24',
     blue: '#002147',

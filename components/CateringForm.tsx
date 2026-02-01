@@ -52,7 +52,7 @@ const CateringForm: React.FC = () => {
         </div>
         <h3 className="text-3xl font-bold text-pr-blue mb-4">Wepa! Request Sent!</h3>
         <p className="text-slate-600 text-lg mb-8">
-          Thanks for reaching out, {formData.name.split(' ')[0]}. We've received your catering request for {formData.date}. Abula is already checking the pantry!
+          Thanks for reaching out, {formData.name.split(' ')[0]}. We've received your catering request for {formData.date}. Abuela is already checking the pantry!
         </p>
         <button 
           onClick={() => setSubmitted(false)}
@@ -122,7 +122,7 @@ const CateringForm: React.FC = () => {
                       onClick={fetchAdvice}
                       className="whitespace-nowrap bg-pr-blue text-white px-4 py-3 rounded-xl font-bold hover:bg-opacity-90 transition-all text-xs"
                     >
-                      Ask Abula
+                      Ask Abuela
                     </button>
                   </div>
                 </div>
@@ -172,7 +172,7 @@ const CateringForm: React.FC = () => {
           {/* AI/Sidebar Side */}
           <div className="lg:w-1/3 bg-cream border-l border-slate-200 p-6 md:p-8 flex flex-col">
             <div className="mb-8">
-              <h4 className="font-bold text-pr-blue uppercase tracking-widest text-sm mb-4">Abula's Corner</h4>
+              <h4 className="font-bold text-pr-blue uppercase tracking-widest text-sm mb-4">Abuela's Corner</h4>
               <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 relative">
                 <div className="absolute -top-3 left-6 px-2 bg-white text-pr-red font-bold text-xs uppercase italic">Tips from the Kitchen</div>
                 {loadingAdvice ? (
@@ -181,7 +181,7 @@ const CateringForm: React.FC = () => {
                   </div>
                 ) : (
                   <p className="text-slate-700 italic leading-relaxed text-sm">
-                    {aiAdvice || "Enter your guest count and click 'Ask Abula' for a professional recommendation on your order size! We want to make sure nobody goes home hungry."}
+                    {aiAdvice || "Enter your guest count and click 'Ask Abuela' for a professional recommendation on your order size! We want to make sure nobody goes home hungry."}
                   </p>
                 )}
               </div>
@@ -201,7 +201,7 @@ const CateringForm: React.FC = () => {
               </div>
               <div className="flex items-start">
                 <div className="bg-pr-blue bg-opacity-10 p-2 rounded-lg mr-4">
-                  <svg className="w-6 h-6 text-pr-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
