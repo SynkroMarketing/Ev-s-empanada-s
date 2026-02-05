@@ -1,15 +1,18 @@
-
 import React from 'react';
+import { LanguageProvider } from './contexts/LanguageContext';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Menu from './components/Menu';
 import CateringForm from './components/CateringForm';
 import About from './components/About';
 import Footer from './components/Footer';
+import ScrollProgressBar from './components/ScrollProgressBar';
 
 const App: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <LanguageProvider>
+    <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
+      <ScrollProgressBar />
       <Header />
       <main className="flex-grow">
         <Hero />
@@ -19,6 +22,7 @@ const App: React.FC = () => {
       </main>
       <Footer />
     </div>
+    </LanguageProvider>
   );
 };
 

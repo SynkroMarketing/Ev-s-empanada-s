@@ -5,15 +5,15 @@ import { MenuItem } from './types';
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'beef-empanada',
-    name: 'Beef Empanada (Carne)',
-    description: 'Savory ground beef seasoned with traditional sofrito, olives, and Puerto Rican spices, tucked in a crispy golden shell.',
+    name: 'Empanadilla de Carne',
+    description: 'Ground beef con recado criollo—sofrito, aceitunas, y sazón Boricua. Hand-pressed, golden, just like Abuela\'s.',
     price: 4.00,
     image: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Empanadas_de_carne%2C_2006.jpg'
   },
   {
     id: 'chicken-empanada',
-    name: 'Chicken Empanada (Pollo)',
-    description: 'Shredded tender chicken breast simmered in a rich tomato-based sofrito with peppers and onions.',
+    name: 'Empanadilla de Pollo',
+    description: 'Pollo desmenuzado en sofrito con tomate, pimientos y cebolla. Sazón de la Isla en every bite.',
     price: 4.00,
     image: 'https://images.unsplash.com/photo-1619926340139-9a2e2245a64e?auto=format&fit=crop&q=80&w=800',
     imagePosition: 'center 75%',
@@ -22,7 +22,8 @@ export const MENU_ITEMS: MenuItem[] = [
 
 export const BRAND = {
   name: "Ev's Empanadas",
-  slogan: "Just like how Abuela use to make it",
+  slogan: "Just like Abuela used to make it",
+  tagline: "Sabor Boricua · Hecho con amor",
   colors: {
     red: '#ED1C24',
     blue: '#002147',

@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { BRAND } from '../constants';
-
-const navLinks = [
-  { href: '#menu', label: 'Menu' },
-  { href: '#catering', label: 'Catering' },
-  { href: '#about', label: 'Our Story' },
-];
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../translations';
 
 const Header: React.FC = () => {
+  const { language, setLanguage } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const t = translations[language];
+  const navLinks = [
+    { href: '#menu', label: t.nav.menu },
+    { href: '#catering', label: t.nav.catering },
+    { href: '#about', label: t.nav.about },
+  ];
 
   const closeMobile = () => setMobileOpen(false);
 
@@ -26,17 +28,56 @@ const Header: React.FC = () => {
               <h1 className="text-2xl font-bold text-pr-blue uppercase tracking-tighter">
                 <span className="font-marker text-pr-red">Ev's</span> Empanadas
               </h1>
-              <p className="text-xs italic text-pr-red font-semibold -mt-1">{BRAND.slogan}</p>
+              <p className="text-xs italic text-pr-red font-semibold -mt-1">{t.brand.slogan}</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider -mt-0.5">{t.brand.tagline}</p>
             </div>
           </a>
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center gap-6">
+            <div className="flex items-center border border-slate-300 rounded-lg p-0.5 bg-slate-100">
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`px-3 py-1.5 text-sm font-bold rounded-md transition-colors ${language === 'en' ? 'bg-pr-blue text-white' : 'text-slate-600 hover:text-pr-blue'}`}
+                aria-pressed={language === 'en'}
+                aria-label="English"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('es')}
+                className={`px-3 py-1.5 text-sm font-bold rounded-md transition-colors ${language === 'es' ? 'bg-pr-blue text-white' : 'text-slate-600 hover:text-pr-blue'}`}
+                aria-pressed={language === 'es'}
+                aria-label="Español"
+              >
+                ES
+              </button>
+            </div>
             {navLinks.map(({ href, label }) => (
               <a key={href} href={href} className="text-slate-700 hover:text-pr-red font-semibold transition-colors">
                 {label}
               </a>
             ))}
           </nav>
-          <div className="md:hidden">
+          <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center border border-slate-300 rounded-lg p-0.5 bg-slate-100">
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`px-2 py-1 text-xs font-bold rounded ${language === 'en' ? 'bg-pr-blue text-white' : 'text-slate-600'}`}
+                aria-label="English"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('es')}
+                className={`px-2 py-1 text-xs font-bold rounded ${language === 'es' ? 'bg-pr-blue text-white' : 'text-slate-600'}`}
+                aria-label="Español"
+              >
+                ES
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}

@@ -1,8 +1,11 @@
-
 import React from 'react';
-import { BRAND } from '../constants';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../translations';
 
 const Hero: React.FC = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <div className="relative bg-pr-blue overflow-hidden">
       <img
@@ -14,27 +17,27 @@ const Hero: React.FC = () => {
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 pb-12 md:pb-16 flex flex-col items-center text-center">
         <div className="inline-block px-4 py-1 bg-pr-red text-white text-sm font-bold uppercase tracking-widest rounded mb-6">
-          Straight from the Island
+          {t.hero.badge}
         </div>
         <h2 className="text-5xl md:text-7xl font-bold text-white font-marker mb-4 drop-shadow-2xl">
-          Taste the Tradition
+          {t.hero.title}
         </h2>
         <p className="text-xl md:text-2xl text-slate-100 max-w-2xl mb-10 leading-relaxed font-light">
-          No fancy fillers. No gimmicks. Just hand-pressed dough and authentic sofrito. <br className="hidden md:block"/>
-          <span className="font-semibold text-white">"{BRAND.slogan}"</span>
+          {t.hero.subtitle} <br className="hidden md:block"/>
+          <span className="font-semibold text-white">"{t.brand.slogan}"</span>
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <a 
             href="#catering" 
             className="px-8 py-4 bg-pr-red text-white font-bold rounded-full hover:bg-red-600 transition-all transform hover:scale-105 shadow-xl text-center"
           >
-            Order Catering Now
+            {t.hero.ctaCatering}
           </a>
           <a 
             href="#menu" 
             className="px-8 py-4 bg-white text-pr-blue font-bold rounded-full hover:bg-slate-100 transition-all transform hover:scale-105 shadow-xl text-center"
           >
-            View Menu
+            {t.hero.ctaMenu}
           </a>
         </div>
       </div>

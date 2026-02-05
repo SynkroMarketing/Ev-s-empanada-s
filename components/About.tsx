@@ -1,8 +1,11 @@
-
 import React from 'react';
-import { BRAND } from '../constants';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../translations';
 
 const About: React.FC = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section id="about" className="py-20 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,28 +18,29 @@ const About: React.FC = () => {
                 className="w-full h-auto"
               />
             </div>
-            {/* PR Flag Decoration */}
             <div className="absolute -bottom-6 -left-6 w-32 h-20 bg-pr-red rounded-lg -z-0 opacity-20"></div>
             <div className="absolute -top-6 -right-6 w-20 h-32 bg-pr-blue rounded-lg -z-0 opacity-20"></div>
           </div>
           
           <div className="flex-1">
-            <h2 className="text-4xl font-bold text-pr-blue mb-6 font-marker">The Secret is the Love</h2>
+            <h2 className="text-4xl font-bold text-pr-blue mb-6 font-marker">{t.about.title}</h2>
             <p className="text-lg text-slate-700 leading-relaxed mb-6">
-              Every morning at Ev's Empanadas, we start with the same ritual: grinding the peppers, peeling the garlic, and hand-chopping the culantro for our sofrito.
+              {t.about.para1}
             </p>
             <p className="text-lg text-slate-700 leading-relaxed mb-8">
-              Ev grew up watching her <span className="text-pr-red font-bold underline decoration-wavy underline-offset-4">Abuela</span> turn simple ingredients into gold. We decided to bring that same magic to the streets. We don't do fusion. We don't do trendy. We do authenticity.
+              {t.about.para2BeforeAbuela}
+              <span className="text-pr-red font-bold underline decoration-wavy underline-offset-4">Abuela</span>
+              {t.about.para2AfterAbuela}
             </p>
             
             <div className="grid grid-cols-2 gap-8">
               <div>
                 <div className="text-4xl font-bold text-pr-red font-marker mb-1">100%</div>
-                <p className="text-sm font-bold text-pr-blue uppercase">Hand Pressed</p>
+                <p className="text-sm font-bold text-pr-blue uppercase">{t.about.stat1}</p>
               </div>
               <div>
-                <div className="text-4xl font-bold text-pr-red font-marker mb-1">Daily</div>
-                <p className="text-sm font-bold text-pr-blue uppercase">Fresh Sofrito</p>
+                <div className="text-4xl font-bold text-pr-red font-marker mb-1">{t.about.stat2Label}</div>
+                <p className="text-sm font-bold text-pr-blue uppercase">{t.about.stat2}</p>
               </div>
             </div>
           </div>
