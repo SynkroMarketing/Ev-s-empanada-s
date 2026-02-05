@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-const apiKey = typeof process !== 'undefined' && (process.env?.GEMINI_API_KEY || process.env?.API_KEY);
+// Vite exposes only VITE_* env vars to the client (see .env.local: VITE_GEMINI_API_KEY)
+const apiKey = import.meta.env?.VITE_GEMINI_API_KEY;
 
 export const getCateringAdvice = async (eventSize: number): Promise<string | null> => {
   if (!apiKey) {
@@ -16,7 +17,8 @@ export const getCateringAdvice = async (eventSize: number): Promise<string | nul
         temperature: 0.8,
       }
     });
-    return response.text ?? null;
+    const text = response?.text ?? null;
+    return typeof text === 'string' ? text : null;
   } catch {
     return null;
   }

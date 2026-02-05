@@ -21,6 +21,10 @@ const CateringForm: React.FC = () => {
   const [aiAdvice, setAiAdvice] = useState<string | null>(null);
   const [loadingAdvice, setLoadingAdvice] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const formspreeFormId = import.meta.env?.VITE_FORMSPREE_FORM_ID;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -40,9 +44,40 @@ const CateringForm: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError(null);
+    if (!formspreeFormId) {
+      setSubmitError(t.catering.submitError);
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeFormId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Catering request from ${formData.name}`,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          eventDate: formData.date,
+          guestCount: formData.eventSize,
+          beefCount: formData.beefCount,
+          chickenCount: formData.chickenCount,
+          notes: formData.notes,
+        }),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setSubmitError(t.catering.submitError);
+      }
+    } catch {
+      setSubmitError(t.catering.submitError);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -130,7 +165,11 @@ const CateringForm: React.FC = () => {
                     </button>
                   </div>
                 </div>
-                <div />
+                <div className="flex items-end pb-3">
+                  <span className="text-slate-700 text-sm font-medium">
+                    {t.catering.askAbuelaHint}
+                  </span>
+                </div>
               </div>
 
               <div className="relative bg-pr-blue p-6 rounded-2xl border-2 border-dashed border-white border-opacity-30">
@@ -164,11 +203,17 @@ const CateringForm: React.FC = () => {
                 />
               </div>
 
+              {submitError && (
+                <p className="text-pr-red text-sm font-medium mt-2" role="alert">
+                  {submitError}
+                </p>
+              )}
               <button 
                 type="submit"
-                className="w-full py-4 mt-2 mb-2 bg-pr-red text-white font-bold rounded-xl text-lg hover:bg-red-700 transition-all shadow-lg transform hover:-translate-y-1 active:translate-y-0"
+                disabled={submitting}
+                className="w-full py-4 mt-2 mb-2 bg-pr-red text-white font-bold rounded-xl text-lg hover:bg-red-700 transition-all shadow-lg transform hover:-translate-y-1 active:translate-y-0 disabled:opacity-70 disabled:pointer-events-none disabled:transform-none"
               >
-                {t.catering.submit}
+                {submitting ? t.catering.submitSending : t.catering.submit}
               </button>
             </form>
           </div>
@@ -179,13 +224,19 @@ const CateringForm: React.FC = () => {
               <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 relative">
                 <div className="absolute -top-3 left-6 px-2 bg-white text-pr-red font-bold text-xs uppercase italic">{t.catering.sidebarLabel}</div>
                 {loadingAdvice ? (
-                  <div className="flex items-center justify-center py-8">
+                  <div className="flex flex-col items-center justify-center py-8 gap-2">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-pr-red"></div>
+                    <span className="text-slate-500 text-xs">Abuela is thinking…</span>
                   </div>
                 ) : (
-                  <p className="text-slate-700 italic leading-relaxed text-sm">
-                    {aiAdvice || t.catering.sidebarDefault}
-                  </p>
+                  <>
+                    {aiAdvice && (
+                      <p className="text-pr-blue font-semibold text-xs uppercase tracking-wide mb-2">Abuela says:</p>
+                    )}
+                    <p className="text-slate-700 leading-relaxed text-sm">
+                      {aiAdvice || t.catering.sidebarDefault}
+                    </p>
+                  </>
                 )}
               </div>
             </div>

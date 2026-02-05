@@ -15,9 +15,19 @@ View your app in AI Studio: https://ai.studio/apps/drive/1T6F0We_w4qOIhNYokUK4Ti
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. In [.env.local](.env.local): set `GEMINI_API_KEY` and `VITE_GEMINI_API_KEY` for “Ask Abuela”; set `VITE_FORMSPREE_FORM_ID` for the catering form to send emails (see below).
 3. Run the app:
    `npm run dev`
+
+### Catering form email (Formspree)
+
+To have the catering form send submissions to **info@synkromarketing.com** (or any email):
+
+1. Go to [formspree.io](https://formspree.io) and create a free account.
+2. Create a new form and set the **notification email** to `info@synkromarketing.com` (or your test address).
+3. Copy the form ID from the form’s endpoint (e.g. `https://formspree.io/f/xyzabc` → ID is `xyzabc`).
+4. In `.env.local`, add: `VITE_FORMSPREE_FORM_ID=xyzabc` (use your actual ID).
+5. Restart the dev server. Submissions will be sent to Formspree and forwarded to that email.
 
 ## Deploy (Vercel / Netlify)
 
