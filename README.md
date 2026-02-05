@@ -18,3 +18,9 @@ View your app in AI Studio: https://ai.studio/apps/drive/1T6F0We_w4qOIhNYokUK4Ti
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Deploy (Vercel / Netlify)
+
+- Build: `npm run build` — output: `dist/`
+- **Vercel:** SPA rewrites are in `vercel.json`. Set **GEMINI_API_KEY** in Project Settings → Environment Variables if you use the “Ask Abuela” catering feature.
+- **Netlify:** Use `netlify.toml` (build command and publish dir are set). Set **GEMINI_API_KEY** in Site settings → Environment variables if needed.
