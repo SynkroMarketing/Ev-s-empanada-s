@@ -13,7 +13,7 @@ const About: React.FC = () => {
           <div className="flex-1 relative">
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-8 border-white transform -rotate-2">
               <img 
-                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1200" 
+                src="/about-empanadas.png" 
                 alt="Cooking Empanadas" 
                 className="w-full h-auto"
               />
