@@ -29,13 +29,13 @@ const Hero: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-4">
           <a 
             href="#catering" 
-            className="px-8 py-4 bg-pr-red text-white font-bold rounded-full hover:bg-red-600 transition-all transform hover:scale-105 shadow-xl text-center"
+            className="inline-flex items-center justify-center min-h-[48px] px-8 py-4 bg-pr-red text-white font-bold rounded-full hover:bg-red-600 transition-all transform hover:scale-105 active:scale-100 shadow-xl text-center touch-manipulation"
           >
             {t.hero.ctaCatering}
           </a>
           <a 
             href="#menu" 
-            className="px-8 py-4 bg-white text-pr-blue font-bold rounded-full hover:bg-slate-100 transition-all transform hover:scale-105 shadow-xl text-center"
+            className="inline-flex items-center justify-center min-h-[48px] px-8 py-4 bg-white text-pr-blue font-bold rounded-full hover:bg-slate-100 transition-all transform hover:scale-105 active:scale-100 shadow-xl text-center touch-manipulation"
           >
             {t.hero.ctaMenu}
           </a>

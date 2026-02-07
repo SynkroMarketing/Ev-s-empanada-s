@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { MenuItem } from './types';
+import { MenuItem, NutritionFacts } from './types';
 
 export const MENU_ITEMS: MenuItem[] = [
   {
@@ -19,6 +19,38 @@ export const MENU_ITEMS: MenuItem[] = [
     imagePosition: 'center 75%',
   }
 ];
+
+/** Nutrition facts per menu item; values TBD when recipes are finalized */
+export const NUTRITION_FACTS: Record<string, NutritionFacts> = {
+  'beef-empanada': {
+    servingSize: '1 empanada',
+    servingsPerItem: 1,
+    calories: null,
+    totalFatG: null,
+    saturatedFatG: null,
+    transFatG: null,
+    cholesterolMg: null,
+    sodiumMg: null,
+    totalCarbG: null,
+    dietaryFiberG: null,
+    totalSugarsG: null,
+    proteinG: null,
+  },
+  'chicken-empanada': {
+    servingSize: '1 empanada',
+    servingsPerItem: 1,
+    calories: null,
+    totalFatG: null,
+    saturatedFatG: null,
+    transFatG: null,
+    cholesterolMg: null,
+    sodiumMg: null,
+    totalCarbG: null,
+    dietaryFiberG: null,
+    totalSugarsG: null,
+    proteinG: null,
+  },
+};
 
 export const BRAND = {
   name: "Ev's Empanadas",

@@ -81,7 +81,7 @@ const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="text-pr-blue focus:outline-none p-2"
+              className="text-pr-blue focus:outline-none p-3 min-w-[44px] min-h-[44px] flex items-center justify-center -mr-1"
               aria-expanded={mobileOpen}
               aria-label="Toggle menu"
             >
@@ -105,7 +105,7 @@ const Header: React.FC = () => {
                   <a
                     href={href}
                     onClick={closeMobile}
-                    className="block py-2 text-slate-700 hover:text-pr-red font-semibold transition-colors"
+                    className="block py-3 min-h-[44px] flex items-center text-slate-700 hover:text-pr-red font-semibold transition-colors"
                   >
                     {label}
                   </a>

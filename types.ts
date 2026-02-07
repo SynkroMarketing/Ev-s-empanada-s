@@ -20,6 +20,22 @@ export interface MenuItem {
   imagePosition?: string;
 }
 
+/** Placeholder structure for nutrition facts; values filled when recipes are added */
+export interface NutritionFacts {
+  servingSize: string;
+  servingsPerItem: number;
+  calories: number | null;
+  totalFatG: number | null;
+  saturatedFatG: number | null;
+  transFatG: number | null;
+  cholesterolMg: number | null;
+  sodiumMg: number | null;
+  totalCarbG: number | null;
+  dietaryFiberG: number | null;
+  totalSugarsG: number | null;
+  proteinG: number | null;
+}
+
 export enum Filling {
   CHICKEN = 'Chicken',
   BEEF = 'Beef'

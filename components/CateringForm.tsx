@@ -35,7 +35,7 @@ const CateringForm: React.FC = () => {
     if (formData.eventSize < 5) return;
     setLoadingAdvice(true);
     try {
-      const advice = await getCateringAdvice(Number(formData.eventSize));
+      const advice = await getCateringAdvice(Number(formData.eventSize), language);
       setAiAdvice(advice || t.catering.adviceFallback);
     } catch (err) {
       console.error(err);
@@ -84,7 +84,7 @@ const CateringForm: React.FC = () => {
     const firstName = formData.name.split(' ')[0] || formData.name;
     const successMsg = t.catering.successMessage.replace('{name}', firstName).replace('{date}', formData.date);
     return (
-      <div className="bg-white p-12 rounded-3xl shadow-2xl text-center max-w-2xl mx-auto border-4 border-pr-blue">
+      <div className="bg-white p-6 sm:p-12 rounded-3xl shadow-2xl text-center max-w-2xl mx-auto border-4 border-pr-blue">
         <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
           <svg className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
@@ -159,7 +159,7 @@ const CateringForm: React.FC = () => {
                     <button 
                       type="button"
                       onClick={fetchAdvice}
-                      className="whitespace-nowrap bg-pr-blue text-white px-4 py-3 rounded-xl font-bold hover:bg-opacity-90 transition-all text-xs"
+                      className="whitespace-nowrap bg-pr-blue text-white px-4 py-3 min-h-[44px] rounded-xl font-bold hover:bg-opacity-90 transition-all text-xs touch-manipulation"
                     >
                       {t.catering.askAbuela}
                     </button>
@@ -226,12 +226,12 @@ const CateringForm: React.FC = () => {
                 {loadingAdvice ? (
                   <div className="flex flex-col items-center justify-center py-8 gap-2">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-pr-red"></div>
-                    <span className="text-slate-500 text-xs">Abuela is thinking…</span>
+                    <span className="text-slate-500 text-xs">{t.catering.abuelaThinking}</span>
                   </div>
                 ) : (
                   <>
                     {aiAdvice && (
-                      <p className="text-pr-blue font-semibold text-xs uppercase tracking-wide mb-2">Abuela says:</p>
+                      <p className="text-pr-blue font-semibold text-xs uppercase tracking-wide mb-2">{t.catering.abuelaSays}</p>
                     )}
                     <p className="text-slate-700 leading-relaxed text-sm">
                       {aiAdvice || t.catering.sidebarDefault}

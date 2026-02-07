@@ -11,7 +11,7 @@ import ScrollProgressBar from './components/ScrollProgressBar';
 const App: React.FC = () => {
   return (
     <LanguageProvider>
-    <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
+    <div className="min-h-screen flex flex-col w-full overflow-x-hidden min-w-0 safe-area-padding">
       <ScrollProgressBar />
       <Header />
       <main className="flex-grow">
