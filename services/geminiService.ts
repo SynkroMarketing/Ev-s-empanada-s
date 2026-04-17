@@ -1,7 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 
-// Vite exposes only VITE_* env vars to the client (see .env.local: VITE_GEMINI_API_KEY)
-const apiKey = import.meta.env?.VITE_GEMINI_API_KEY;
+const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
 
 export type AbuelaLang = 'en' | 'es';
 

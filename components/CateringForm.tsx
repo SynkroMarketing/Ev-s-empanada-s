@@ -24,7 +24,7 @@ const CateringForm: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const formspreeFormId = import.meta.env?.VITE_FORMSPREE_FORM_ID;
+  const formspreeFormId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
